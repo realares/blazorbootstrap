@@ -41,7 +41,11 @@ public partial class RangeInput<TValue> : BlazorBootstrapComponentBase
             else
                 Value = value;
 
-            await ValueChanged.InvokeAsync(Value);
+            // Only notify when the clamping above actually corrected the bound value. Firing
+            // unconditionally makes every first render look like user input to the parent, which
+            // turns an @bind-Value:after handler into a save on page load. Same rule as Switch.
+            if (!EqualityComparer<TValue>.Default.Equals(currentValue, Value))
+                await ValueChanged.InvokeAsync(Value);
         }
 
         await base.OnAfterRenderAsync(firstRender);
