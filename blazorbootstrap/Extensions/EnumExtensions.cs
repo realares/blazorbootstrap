@@ -277,6 +277,7 @@ public static class EnumExtensions
     public static string ToDropdownButtonSizeClass(this DropdownSize dropdownSize) =>
         dropdownSize switch
         {
+            DropdownSize.Medium => "btn-md",
             DropdownSize.Small => "btn-sm",
             DropdownSize.Large => "btn-lg",
             _ => ""
